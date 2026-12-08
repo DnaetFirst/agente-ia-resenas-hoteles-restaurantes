@@ -19,14 +19,15 @@ def simular(monkeypatch, ruta, indices=()):
         if herramientas:
             disponibles = {item["function"]["name"]: item["function"]["parameters"] for item in herramientas}
             cantidad = len(json.loads(mensajes[-1]["content"])["resenas"])
-            assert ruta in disponibles
+            herramienta = "analizar_resenas" if ruta.startswith("clasificar") else ruta
+            assert herramienta in disponibles
             if cantidad == 1:
-                assert set(disponibles) == {"clasificar_resena", "fuera_de_alcance"}
-                assert disponibles["clasificar_resena"]["properties"] == {}
+                assert set(disponibles) == {"analizar_resenas", "fuera_de_alcance"}
+                assert disponibles["analizar_resenas"]["properties"] == {}
             else:
-                limites = disponibles["clasificar_lote"]["properties"]["indices"]
+                limites = disponibles["analizar_resenas"]["properties"]["indices"]
                 assert limites["items"]["enum"] == list(range(cantidad))
-            return {"tool_calls": [{"function": {"name": ruta, "arguments": json.dumps({"indices": indices})}}]}
+            return {"tool_calls": [{"function": {"name": herramienta, "arguments": json.dumps({"indices": indices})}}]}
         if ruta in {"pedir_resenas", "fuera_de_alcance"}:
             return {"content": json.dumps({"requiere_resenas": ruta == "pedir_resenas"})}
         datos = json.loads(mensajes[-1]["content"])
