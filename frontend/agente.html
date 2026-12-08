@@ -1,0 +1,33 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agente de calidad</title>
+<style>
+body{font:1rem system-ui;background:#f1f5f6;color:#142f36;margin:0}
+main{max-width:850px;margin:auto;padding:2rem}
+a{color:#075f62} textarea{display:block;box-sizing:border-box;width:100%;margin:.4rem 0 1rem;padding:.8rem;font:inherit}
+button{background:#075f62;color:white;border:0;padding:.65rem .9rem;border-radius:.35rem;margin:.2rem;cursor:pointer}
+button:disabled{opacity:.55} section,article{background:white;padding:1rem;margin:1rem 0;border-radius:.5rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<script src="/agente-web.js" defer></script>
+</head>
+<body><main>
+<a href="/">Volver al clasificador</a>
+<h1>Agente de calidad</h1>
+<p>Analiza experiencias de clientes y decide qué acciones de mejora registrar.</p>
+<section>
+<form id="analisis">
+<label for="peticion">¿Qué quieres analizar?</label>
+<textarea id="peticion" maxlength="2000" required placeholder="¿Qué reseñas del turno conviene revisar primero?"></textarea>
+<label for="resenas">Reseñas, una por línea</label>
+<textarea id="resenas" rows="4" placeholder="La habitación estaba limpia y cómoda."></textarea>
+<button>Analizar</button>
+</form>
+<p id="estado" role="status"></p>
+<div id="resultado"></div>
+</section>
+<section><h2>Acciones de mejora</h2><div id="acciones"></div></section>
+</main></body></html>
