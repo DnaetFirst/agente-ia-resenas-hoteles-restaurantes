@@ -41,22 +41,34 @@ def consultar(mensajes, herramientas=None):
     return respuesta.json()["choices"][0]["message"]
 
 DESCRIPCIONES = {
-    "clasificar_resena": "Analizar una experiencia individual. Selecciona exactamente un índice.",
+    "clasificar_resena": "Analizar una experiencia individual. Si se solicitan indices, selecciona uno.",
     "clasificar_lote": "Priorizar o resumir un conjunto. Selecciona los índices solicitados.",
     "pedir_resenas": "Pedir reseñas o aclaración si faltan datos.",
     "fuera_de_alcance": "Responder a solicitudes ajenas a reseñas de hoteles o restaurantes.",
 }
 
-def catalogo():
-    return [
-        {"type": "function", "function": {
-            "name": nombre, "description": descripcion,
-            "parameters": Seleccion.model_json_schema() if nombre.startswith("clasificar") else {
-                "type": "object", "properties": {}, "additionalProperties": False,
-            },
-        }}
-        for nombre, descripcion in DESCRIPCIONES.items()
-    ]
+def catalogo(cantidad):
+    herramientas = []
+    sin_argumentos = {"type": "object", "properties": {}, "additionalProperties": False}
+    for nombre, descripcion in DESCRIPCIONES.items():
+        if nombre.startswith("clasificar") and (cantidad == 0 or (cantidad == 1 and nombre == "clasificar_lote")):
+            continue
+        parametros = sin_argumentos
+        if cantidad > 1 and nombre.startswith("clasificar"):
+            maximo = 1 if nombre == "clasificar_resena" else cantidad
+            parametros = {
+                "type": "object",
+                "properties": {"indices": {
+                    "type": "array", "items": {"type": "integer", "enum": list(range(cantidad))},
+                    "minItems": 1, "maxItems": maximo,
+                }},
+                "required": ["indices"],
+                "additionalProperties": False,
+            }
+        herramientas.append({"type": "function", "function": {
+            "name": nombre, "description": descripcion, "parameters": parametros,
+        }})
+    return herramientas
 
 @router.post("/analizar")
 def analizar(entrada: Entrada):
@@ -72,6 +84,7 @@ def analizar(entrada: Entrada):
     respuesta = {"traza": traza, "hallazgos": []}
     fase = "llm"
     try:
+        herramientas = catalogo(len(entrada.resenas))
         decision = consultar([
             {"role": "system", "content": (
                 "Eres el enrutador de calidad de hoteles y restaurantes. Pide exactamente una herramienta. "
@@ -79,11 +92,11 @@ def analizar(entrada: Entrada):
                 "Usa índices desde cero. Si faltan reseñas o no puedes identificar las solicitadas, pide aclaración."
             )},
             {"role": "user", "content": entrada.model_dump_json()},
-        ], catalogo())
+        ], herramientas)
         llamada, = decision["tool_calls"]
         funcion = llamada["function"]
         ruta = funcion["name"]
-        if ruta not in DESCRIPCIONES:
+        if ruta not in {item["function"]["name"] for item in herramientas}:
             raise ValueError("Herramienta desconocida")
         traza["ruta"] = ruta
         if ruta == "pedir_resenas":
@@ -91,7 +104,7 @@ def analizar(entrada: Entrada):
         elif ruta == "fuera_de_alcance":
             respuesta["mensaje"] = "Puedo ayudarte a analizar reseñas de hoteles y restaurantes."
         else:
-            indices = Seleccion.model_validate_json(funcion["arguments"]).indices
+            indices = [0] if len(entrada.resenas) == 1 else Seleccion.model_validate_json(funcion["arguments"]).indices
             if len(set(indices)) != len(indices) or any(i < 0 or i >= len(entrada.resenas) for i in indices):
                 raise ValueError("Referencias inválidas")
             if ruta == "clasificar_resena" and len(indices) != 1:

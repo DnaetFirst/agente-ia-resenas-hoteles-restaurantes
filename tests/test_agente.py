@@ -17,6 +17,16 @@ def cliente(monkeypatch, tmp_path):
 def simular(monkeypatch, ruta, indices=()):
     def consultar(mensajes, herramientas=None):
         if herramientas:
+            disponibles = {item["function"]["name"]: item["function"]["parameters"] for item in herramientas}
+            cantidad = len(json.loads(mensajes[-1]["content"])["resenas"])
+            assert ruta in disponibles
+            if cantidad == 0:
+                assert set(disponibles) == {"pedir_resenas", "fuera_de_alcance"}
+            elif cantidad == 1:
+                assert disponibles["clasificar_resena"]["properties"] == {}
+            else:
+                limites = disponibles["clasificar_lote"]["properties"]["indices"]
+                assert limites["items"]["enum"] == list(range(cantidad))
             return {"tool_calls": [{"function": {"name": ruta, "arguments": json.dumps({"indices": indices})}}]}
         datos = json.loads(mensajes[-1]["content"])
         indice = indices[-1]
