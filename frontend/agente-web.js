@@ -72,8 +72,16 @@ formulario.onsubmit = async (evento) => {
             resenas: document.querySelector("#resenas").value.split(/\r?\n/).map(texto => texto.trim()).filter(Boolean),
         });
         estado.textContent = datos.mensaje;
+        if (datos.resumen) {
+            elemento(resultado, "h2", "Resumen del lote");
+            elemento(resultado, "p", datos.resumen);
+        }
         datos.hallazgos.forEach((hallazgo, indice) => {
-            const ficha = elemento(resultado, "article", hallazgo.accion);
+            const ficha = elemento(resultado, "article", "");
+            if (indice === 0 && datos.traza.ruta === "clasificar_lote") {
+                elemento(ficha, "h2", "Prioridad del lote");
+            }
+            elemento(ficha, "p", hallazgo.accion);
             elemento(ficha, "blockquote", hallazgo.evidencia);
             boton(ficha, "Crear borrador", async () => {
                 await api("/acciones", {ejecucion: datos.traza.id, hallazgo: indice});
