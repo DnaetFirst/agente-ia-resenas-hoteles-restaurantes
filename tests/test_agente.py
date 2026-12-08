@@ -21,6 +21,7 @@ def simular(monkeypatch, ruta, indices=()):
             cantidad = len(json.loads(mensajes[-1]["content"])["resenas"])
             assert ruta in disponibles
             if cantidad == 1:
+                assert set(disponibles) == {"clasificar_resena", "fuera_de_alcance"}
                 assert disponibles["clasificar_resena"]["properties"] == {}
             else:
                 limites = disponibles["clasificar_lote"]["properties"]["indices"]

@@ -51,7 +51,7 @@ def catalogo(cantidad):
     herramientas = []
     sin_argumentos = {"type": "object", "properties": {}, "additionalProperties": False}
     for nombre, descripcion in DESCRIPCIONES.items():
-        if cantidad == 1 and nombre == "clasificar_lote":
+        if cantidad == 1 and nombre in {"clasificar_lote", "pedir_resenas"}:
             continue
         parametros = sin_argumentos
         if cantidad > 1 and nombre.startswith("clasificar"):
