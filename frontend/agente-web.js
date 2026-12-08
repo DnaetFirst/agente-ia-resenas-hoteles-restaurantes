@@ -1,4 +1,4 @@
-﻿const formulario = document.querySelector("#analisis");
+const formulario = document.querySelector("#analisis");
 const estado = document.querySelector("#estado");
 const resultado = document.querySelector("#resultado");
 const acciones = document.querySelector("#acciones");
@@ -72,16 +72,6 @@ formulario.onsubmit = async (evento) => {
             resenas: document.querySelector("#resenas").value.split(/\r?\n/).map(texto => texto.trim()).filter(Boolean),
         });
         estado.textContent = datos.mensaje;
-        const prediccion = datos.traza.resultado;
-        if (prediccion?.resumen) {
-            const resumen = prediccion.resumen;
-            elemento(resultado, "p", resumen.cantidad_positivas + " positivas · " + resumen.cantidad_negativas + " negativas");
-            for (const item of prediccion.predicciones) {
-                elemento(resultado, "p", "Reseña " + (item.indice + 1) + " · " + item.sentimiento);
-            }
-        } else if (prediccion) {
-            elemento(resultado, "p", prediccion.sentimiento + " · Confianza " + (prediccion.confianza * 100).toFixed(1) + "%");
-        }
         datos.hallazgos.forEach((hallazgo, indice) => {
             const ficha = elemento(resultado, "article", hallazgo.accion);
             elemento(ficha, "blockquote", hallazgo.evidencia);
@@ -93,7 +83,8 @@ formulario.onsubmit = async (evento) => {
         });
         const detalle = elemento(resultado, "details", "");
         elemento(detalle, "summary", "Registro de ejecución");
-        elemento(detalle, "pre", JSON.stringify(datos.traza, null, 2));
+        const {id, ruta, herramienta, error} = datos.traza;
+        elemento(detalle, "pre", JSON.stringify({id, ruta, herramienta, error}, null, 2));
     } catch (error) {
         estado.textContent = error.message;
     } finally {
