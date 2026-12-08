@@ -1,4 +1,4 @@
-# Proyecto final · Tópicos avanzados
+﻿# Proyecto final · Tópicos avanzados
 
 **Ronny Ronaldo Choque Cabana**
 
@@ -25,7 +25,7 @@ Abre el registro de ejecución. Luego crea un borrador desde un hallazgo, edita 
 
 ## Pruebas y defensa
 
-Ejecuta `.venv/Scripts/python.exe -m pytest -q`. Las pruebas del agente sustituyen las respuestas del LLM y ejecutan el predictor y SQLite reales. Consulta el [informe técnico](informe_final.pdf) y la [diapositiva de defensa](defensa_final.pptx).
+Ejecuta `.venv/Scripts/python.exe -m pytest -q`. Las pruebas del agente sustituyen las respuestas del LLM y ejecutan el predictor y SQLite reales. Consulta el [informe técnico](informe_final.pdf) y la [presentación de defensa](defensa_proyecto_final.pptx).
 
 Las [trazas de las pruebas controladas](evidencias/pruebas-controladas.json) incluyen la entrada, el resultado, los errores simulados y las decisiones guardadas en SQLite. Regénéralas con `.venv/Scripts/python.exe docs/generar_evidencias.py`.
 
