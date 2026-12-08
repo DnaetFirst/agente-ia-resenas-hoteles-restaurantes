@@ -1,4 +1,4 @@
-﻿import json
+import json
 
 import pytest
 from fastapi.testclient import TestClient
@@ -26,7 +26,7 @@ def simular(monkeypatch, ruta, indices=()):
         ]})}
     monkeypatch.setattr(agente, "consultar", consultar)
 
-def analizar(cliente, textos):
+def analizar(cliente, textos, peticion="Revisa las rese?as"):
     respuesta = cliente.post("/agente/analizar", json={"peticion": "Revisa las reseñas", "resenas": textos})
     assert respuesta.status_code == 200
     return respuesta.json()
@@ -49,7 +49,8 @@ def test_lote(cliente, monkeypatch):
 @pytest.mark.parametrize("ruta", ["pedir_resenas", "fuera_de_alcance"])
 def test_rutas_sin_prediccion(cliente, monkeypatch, ruta):
     simular(monkeypatch, ruta)
-    traza = analizar(cliente, [])["traza"]
+    peticion = "Calcula la integral de x?" if ruta == "fuera_de_alcance" else "Revisa las rese?as"
+    traza = analizar(cliente, [], peticion)["traza"]
     assert traza["ruta"] == ruta
     assert traza["herramienta"] is None
     if ruta == "pedir_resenas":

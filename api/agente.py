@@ -68,7 +68,7 @@ def analizar(entrada: Entrada):
             entrada.resenas = SolicitudLote(textos=entrada.resenas).textos
         except ValidationError as error:
             raise HTTPException(422, error.errors()[0]['msg']) from error
-    traza = {"id": str(uuid4()), "ruta": None, "herramienta": None, "resultado": None, "error": None}
+    traza = {"id": str(uuid4()), "entrada": entrada.model_dump(), "ruta": None, "herramienta": None, "resultado": None, "error": None}
     respuesta = {"traza": traza, "hallazgos": []}
     fase = "llm"
     try:

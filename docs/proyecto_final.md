@@ -26,3 +26,9 @@ Abre el registro de ejecución. Luego crea un borrador desde un hallazgo, edita 
 ## Pruebas y defensa
 
 Ejecuta `.venv/Scripts/python.exe -m pytest -q`. Las pruebas del agente sustituyen las respuestas del LLM y ejecutan el predictor y SQLite reales. Consulta el [informe técnico](informe_final.pdf) y la [diapositiva de defensa](defensa_final.pptx).
+
+Las [trazas de las pruebas controladas](evidencias/pruebas-controladas.json) incluyen la entrada, el resultado, los errores simulados y las decisiones guardadas en SQLite. Regénéralas con `.venv/Scripts/python.exe docs/generar_evidencias.py`.
+
+Una vez configurado el proveedor real, ejecuta `.venv/Scripts/python.exe docs/verificar_demo.py` para cronometrar el análisis por lote y la aprobación vía API, y guardar la traza en `docs/evidencias/demo-llm-real.json`.
+
+Para regenerar el informe, instala ReportLab y ejecuta `python docs/generar_informe.py` desde la raíz.
