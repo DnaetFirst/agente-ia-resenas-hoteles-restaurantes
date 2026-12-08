@@ -1,0 +1,81 @@
+{
+  "modelo": "qwen2.5-1.5b",
+  "duracion_segundos": 21.23,
+  "analisis": {
+    "traza": {
+      "id": "270f1d08-fe30-4d87-bd66-bd0acbf9363a",
+      "entrada": {
+        "peticion": "Prioriza estas dos reseñas del turno e indica qué revisar primero.",
+        "resenas": [
+          "Excelente atención y comida deliciosa, volveremos pronto",
+          "Pésimo servicio, la habitación estaba sucia, no recomiendo"
+        ]
+      },
+      "ruta": "clasificar_lote",
+      "herramienta": "clasificar_lote",
+      "resultado": {
+        "modelo_usado": "Regresión Logística (producción)",
+        "predicciones": [
+          {
+            "texto": "Excelente atención y comida deliciosa, volveremos pronto",
+            "sentimiento": "positivo",
+            "probabilidad_positivo": 0.9534,
+            "probabilidad_negativo": 0.0466,
+            "confianza": 0.9534,
+            "indice": 0
+          },
+          {
+            "texto": "Pésimo servicio, la habitación estaba sucia, no recomiendo",
+            "sentimiento": "negativo",
+            "probabilidad_positivo": 0.0344,
+            "probabilidad_negativo": 0.9656,
+            "confianza": 0.9656,
+            "indice": 1
+          }
+        ],
+        "resumen": {
+          "total_resenas": 2,
+          "cantidad_positivas": 1,
+          "cantidad_negativas": 1,
+          "porcentaje_positivas": 50.0
+        }
+      },
+      "error": null
+    },
+    "hallazgos": [
+      {
+        "indice": 0,
+        "evidencia": "Excelente atención y comida deliciosa, volveremos pronto",
+        "accion": "Revisar la calidad del servicio y la comida para identificar áreas de mejora en la atención al cliente y la experiencia gastronómica."
+      },
+      {
+        "indice": 1,
+        "evidencia": "Pésimo servicio, la habitación estaba sucia, no recomiendo",
+        "accion": "Revisar la habitación y el servicio de limpieza para identificar problemas de mantenimiento y asegurar que se implementen medidas de limpieza y mantenimiento adecuadas."
+      }
+    ],
+    "mensaje": "Priorización del lote"
+  },
+  "borrador": {
+    "id": "0122b8f5-84f7-4731-91eb-d060d40d3bac",
+    "ejecucion": "270f1d08-fe30-4d87-bd66-bd0acbf9363a",
+    "hallazgo": 0,
+    "original": "Revisar la calidad del servicio y la comida para identificar áreas de mejora en la atención al cliente y la experiencia gastronómica.",
+    "evidencia": "Excelente atención y comida deliciosa, volveremos pronto",
+    "final": null,
+    "estado": "pendiente",
+    "creada": "2026-12-08 00:31:31",
+    "decidida": null
+  },
+  "aprobacion": {
+    "id": "0122b8f5-84f7-4731-91eb-d060d40d3bac",
+    "ejecucion": "270f1d08-fe30-4d87-bd66-bd0acbf9363a",
+    "hallazgo": 0,
+    "original": "Revisar la calidad del servicio y la comida para identificar áreas de mejora en la atención al cliente y la experiencia gastronómica.",
+    "evidencia": "Excelente atención y comida deliciosa, volveremos pronto",
+    "final": "Revisar y registrar la limpieza de las habitaciones antes de asignarlas.",
+    "estado": "aprobada",
+    "creada": "2026-12-08 00:31:31",
+    "decidida": "2026-12-08 00:31:31"
+  }
+}

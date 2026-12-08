@@ -1,4 +1,4 @@
-﻿"""Genera el informe de entrega. Ejecutar desde la raíz con ReportLab."""
+"""Genera el informe de entrega. Ejecutar desde la raíz con ReportLab."""
 from reportlab.pdfgen import canvas
 from reportlab.lib.colors import HexColor
 
@@ -85,7 +85,9 @@ for i, (titulo, entrada, observado) in enumerate(casos):
     texto(y, titulo, 12, "#086962", True)
     parrafo(y - 19, entrada, observado)
 parrafo(135, "Ejecución: python -m pytest -q tests/test_agente.py")
-texto(109, "La demostración con el proveedor LLM real queda pendiente de configuración.", 10)
+texto(115, "Qwen 2.5 1.5B completó la prueba integral de API en 21,23 s.", 10)
+texto(100, "Trazas de pruebas controladas y demostración con el modelo local", 10, "#086962", True)
+pdf.linkURL("https://github.com/DnaetFirst/agente-ia-resenas-hoteles-restaurantes/tree/main/docs/evidencias", (48, 97, 390, 111))
 texto(88, "Repositorio individual en GitHub", 10, "#086962", True)
 pdf.linkURL("https://github.com/DnaetFirst/agente-ia-resenas-hoteles-restaurantes", (48, 85, 250, 103))
 pdf.save()
