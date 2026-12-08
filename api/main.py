@@ -289,5 +289,11 @@ def predecir_lote(solicitud: SolicitudLote):
 # Se monta al FINAL para que las rutas de la API tengan prioridad.
 # Así index.html puede usar rutas relativas ("estilos.css", "app.js") tanto
 # servido desde http://127.0.0.1:8000/ como abierto directamente desde el disco.
+from api.agente import router as router_agente
+from api.acciones import router as router_acciones
+
+app.include_router(router_agente)
+app.include_router(router_acciones)
+
 if os.path.isdir(RUTA_FRONTEND):
     app.mount("/", StaticFiles(directory=RUTA_FRONTEND), name="frontend")
