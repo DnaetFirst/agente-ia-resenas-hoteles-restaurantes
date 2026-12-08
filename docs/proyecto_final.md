@@ -1,0 +1,28 @@
+﻿# Proyecto final · Tópicos avanzados
+
+**Ronny Ronaldo Choque Cabana**
+
+El agente de calidad está disponible en [la interfaz de análisis](/agente.html) cuando el servidor está en ejecución. Conserva el clasificador de sentimientos del primer parcial, identificado por la etiqueta Git `base-primer-parcial`.
+
+## Instalación y ejecución
+
+```powershell
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:AGENTE_URL = "http://localhost:11434/v1"
+$env:AGENTE_MODELO = "<modelo con soporte de herramientas instalado en Ollama>"
+.venv/Scripts/python.exe -m uvicorn api.main:app
+```
+
+Abre http://127.0.0.1:8000/agente.html. Para un proveedor remoto compatible con Chat Completions, configura su URL base en `AGENTE_URL` y su credencial local en `AGENTE_API_KEY`. El modelo debe admitir llamadas de herramientas y modo JSON. La aplicación inicializa `agente.sqlite3` al usar el agente. Puedes cambiar su ubicación con `AGENTE_DB`.
+
+Para la demostración, escribe «¿Qué reseñas del turno debemos revisar primero?» y agrega estas reseñas, una por línea.
+
+- Excelente atención y comida deliciosa, volveremos pronto
+- Pésimo servicio, la habitación estaba sucia, no recomiendo
+
+Abre el registro de ejecución. Luego crea un borrador desde un hallazgo, edita la medida y apruébala.
+
+## Pruebas y defensa
+
+Ejecuta `.venv/Scripts/python.exe -m pytest -q`. Las pruebas del agente sustituyen las respuestas del LLM y ejecutan el predictor y SQLite reales. Consulta el [informe técnico](informe_final.pdf) y la [diapositiva de defensa](defensa_final.pptx).

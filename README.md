@@ -195,3 +195,7 @@ Devuelve el contenido completo de `src/models/metricas.json`: métricas de la Es
 | **1** | `MultinomialNB` | `alpha=0.1`, `ngram_range=(1, 2)` | `0.9927` | `0.9958` | `0.9958` |
 | **2** | **`LogisticRegression` (Producción)** | **`C=5.0`, `ngram_range=(1, 2)`** | **`0.9958`** | **`0.9917`** | **`0.9917`** |
 
+
+## Proyecto final de agente de IA
+
+Consulta la [instalación, demostración y defensa](docs/proyecto_final.md).
